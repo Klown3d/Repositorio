@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600;700&display=swap');
+
+:root {
+  --terminal-green: #00ff41;
+  --terminal-green-dim: #008f11;
+  --terminal-cyan: #00ffff;
+  --terminal-yellow: #ffff00;
+  --terminal-magenta: #ff00ff;
+  --terminal-bg: #050505;
+  --terminal-glow: rgba(0, 255, 65, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Fira Code', monospace;
+}
+
+body {
+  background-color: var(--terminal-bg);
+  background-image: 
+    radial-gradient(circle at center, #111 0%, #000 100%),
+    linear-gradient(rgba(0,255,65,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,65,0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+  color: var(--terminal-green);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Enhanced CRT Effect */
+.crt::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 10;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+.crt::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(18, 16, 16, 0.1);
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.1; }
+  5% { opacity: 0.2; }
+  10% { opacity: 0.1; }
+  15% { opacity: 0.3; }
+  20% { opacity: 0.1; }
+  50% { opacity: 0.1; }
+  100% { opacity: 0.1; }
+}
+
+.terminal-container {
+  padding: 40px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 4px var(--terminal-glow);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.output-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--terminal-green-dim) transparent;
+}
+
+.output-container::-webkit-scrollbar {
+  width: 8px;
+}
+.output-container::-webkit-scrollbar-thumb {
+  background-color: var(--terminal-green-dim);
+}
+
+.input-line {
+  display: flex;
+  align-items: center;
+  font-size: 1.1rem;
+  margin-top: 10px;
+}
+
+.prompt {
+  margin-right: 15px;
+  color: var(--terminal-cyan);
+  font-weight: 600;
+}
+
+.prompt-path {
+  color: var(--terminal-green);
+}
+
+.prompt-char {
+  color: var(--terminal-magenta);
+}
+
+.terminal-input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  outline: none;
+  width: 100%;
+  font-size: 1.1rem;
+  text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+.command-response {
+  margin-bottom: 15px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+}
+
+/* Syntax Highlighting Classes */
+.text-cyan { color: var(--terminal-cyan); text-shadow: 0 0 5px var(--terminal-cyan); }
+.text-yellow { color: var(--terminal-yellow); text-shadow: 0 0 5px var(--terminal-yellow); }
+.text-magenta { color: var(--terminal-magenta); text-shadow: 0 0 5px var(--terminal-magenta); }
+.text-white { color: #fff; text-shadow: 0 0 5px #fff; }
+.text-dim { color: var(--terminal-green-dim); }
+
+.ascii-art {
+  color: var(--terminal-green);
+  font-size: 10px;
+  line-height: 10px;
+  margin-bottom: 20px;
+  white-space: pre;
+}
+
+.glitch {
+  animation: glitch-skew 1s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  10% { transform: skew(-2deg); }
+  20% { transform: skew(0deg); }
+  100% { transform: skew(0deg); }
+}
